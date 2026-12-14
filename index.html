@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunlap Eagles Stats</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+</head>
+
+
+<body>
+    <div id="app">
+
+        <div id="mainMenu">
+            <div class="menuLogo">
+                🏀
+            </div>
+
+            <h1>Basketball Player Tracker</h1>
+
+            <button
+                class="menuButton"
+                onclick="showNewGame()">
+
+                NEW GAME
+
+            </button>
+
+            <button
+                class="menuButton"
+                onclick="showPlayerStats()">
+
+                PLAYER STATS
+
+            </button>
+
+            <button
+                class="menuButton"
+                onclick="showGameHistory()">
+
+                GAME HISTORY
+
+            </button>
+        </div> <!-- End of mainMenu -->
+
+        <div id="newGameScreen">
+             <h1>New Game</h1>
+
+            <div class="formGroup">
+
+                <label>
+                    Player Name
+                </label>
+
+                <input
+                    id="playerInput"
+                    type="text"
+                    placeholder="Player Name">
+
+            </div>
+
+            <div class="formGroup">
+
+                <label>
+                    Team Name
+                </label>
+
+                <input
+                    id="teamInput"
+                    type="text"
+                    placeholder="Team Name">
+
+            </div>
+
+            <div class="formGroup">
+
+                <label>
+                    Opponent
+                </label>
+
+                <input
+                    id="opponentInput"
+                    type="text"
+                    placeholder="Opponent">
+
+            </div>
+
+            <button
+                class="menuButton"
+                onclick="startGame()">
+
+                START GAME
+
+            </button>
+        </div> <!-- End of newGameScreen -->
+          
+        <div id="gameScreen">
+            
+            <div id="gameHeader">
+
+                <div id="playerSection">
+                    <span class="headerLabel">PLAYER:</span>
+                    <span id="gameTitle">Josiah</span>
+                </div>
+
+                <div id="matchupSection">
+                    <span class="headerLabel">MATCHUP:</span>
+                    <span id="gameMatchup">Dunlap Eagles vs Pekin Red</span>
+                </div>
+
+            </div> <!-- End of gameHeader -->  
+            
+            <div id="dashboard">
+                <div class="dashCard">
+                    <div class="dashLabel">PTS</div>
+                    <div id="ptsValue" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">FG</div>
+                    <div id="fgValue" class="dashValue">0/0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">3PT</div>
+                    <div id="threeValue" class="dashValue">0/0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">FT</div>
+                    <div id="ftValue" class="dashValue">0/0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">REB</div>
+                    <div id="rebDash" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">AST</div>
+                    <div id="astDash" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">STL</div>
+                    <div id="stlDash" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">BLK</div>
+                    <div id="blkDash" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">TO</div>
+                    <div id="toDash" class="dashValue">0</div>
+                </div>
+
+                <div class="dashCard">
+                    <div class="dashLabel">PF</div>
+                    <div id="pfDash" class="dashValue">0</div>
+                </div>
+
+            </div> <!-- End of dashboard -->
+
+            <div id="courtContainer">
+
+                <img
+                    id="court"
+                    src="Half_Court_Image.png"
+                    alt="Basketball Court">
+
+            </div> <!-- End of courtContainer -->
+
+            <div id="controls">
+
+                <button
+                    id="madeBtn"
+                    class="modeButton activeMade"
+                    onclick="setMode('made')">
+
+                    ✅ MADE
+
+                </button>
+
+                <button
+                    id="missBtn"
+                    class="modeButton"
+                    onclick="setMode('miss')">
+
+                    ❌ MISSED
+
+                </button>
+
+                <button 
+                    id="missBtn"
+                    class="modeButton"
+                    onclick="undoLastAction()">
+                    ↩ UNDO
+                </button>
+
+                <button 
+                    id="endGameBtn"
+                    class="modeButton"
+                    onclick="endGame()">
+                    💾 END GAME
+                </button>
+            </div> <!-- End of controls -->
+
+            <div id="statsPanel">
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('reb',1)">REBOUND</button>
+                    <button class="statMinus" onclick="changeStat('reb',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('ast',1)">ASSIST</button>
+                    <button class="statMinus" onclick="changeStat('ast',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('stl',1)">STEAL</button>
+                    <button class="statMinus" onclick="changeStat('stl',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('blk',1)">BLOCK</button>
+                    <button class="statMinus" onclick="changeStat('blk',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('to',1)">TURNOVER</button>
+                    <button class="statMinus" onclick="changeStat('to',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('pf',1)">FOUL</button>
+                    <button class="statMinus" onclick="changeStat('pf',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('ftm',1)">FT MADE</button>
+                    <button class="statMinus" onclick="changeStat('ftm',-1)">−</button>
+                </div>
+
+                <div class="statRow">
+                    <button class="statAdd" onclick="changeStat('ftmiss',1)">FT MISS</button>
+                    <button class="statMinus" onclick="changeStat('ftmiss',-1)">−</button>
+                </div>
+            </div> <!-- End of statsPanel -->
+
+        </div> <!-- End of gameScreen -->
+
+        <div id="playerStatsScreen">
+
+            <h1>Player Statistics</h1>
+
+            <div id="playerList">
+
+            </div>
+
+            <button
+                class="menuButton"
+                onclick="showMainMenu()">
+
+                BACK
+
+            </button>
+
+        </div> <!-- End of playerStatsScreen -->
+
+        <div id="careerStatsScreen">
+
+            <h1 id="careerPlayerName"></h1>
+
+            <div id="careerStatsContent"></div>
+
+            <button
+                class="menuButton"
+                onclick="showPlayerStats()">
+
+                BACK TO PLAYERS
+
+            </button>
+
+        </div> <!-- End of careerStatsScreen -->
+
+        <div id="historyScreen">
+
+            <h1>Game History</h1>
+
+            <div id="historyTableContainer">
+
+                <table id="historyTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+                            <th>Player</th>
+                            <th>Matchup</th>
+                            <th>PTS</th>
+                            <th>REB</th>
+                            <th>AST</th>
+                            <th>STL</th>
+                            <th>BLK</th>
+                            <th>TO</th>
+                            <th>PF</th>
+                            <th>FG</th>
+                            <th>3PT</th>
+                            <th>FT</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button
+                class="menuButton"
+                onclick="showMainMenu()">
+
+                BACK
+
+            </button>
+
+        </div> <!-- End of historyScreen -->
+
+    </div> <!-- End of app -->
+
+<script src="app.js"></script>
+</body>
+</html>

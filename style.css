@@ -1,0 +1,492 @@
+body{
+    background:#111;
+    color:white;
+    font-family:Arial;
+}
+
+canvas{
+    background:white;
+    border:2px solid black;
+}
+
+#courtContainer{
+    position:relative;
+    width:100%;
+}
+
+#court{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+.shotMarker{
+    pointer-events:none;
+}
+
+.modeButton{
+
+    background:#555;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    min-width:140px;
+
+}
+
+.activeMade{
+
+    background:#666;
+
+    color:white;
+
+    border:3px solid #00cc00;
+
+    box-shadow:0 0 10px rgba(0,255,0,.6);
+
+}
+
+.activeMiss{
+
+    background:#666;
+
+    color:white;
+
+    border:3px solid #ff3333;
+
+    box-shadow:0 0 10px rgba(255,0,0,.6);
+
+}
+
+.statRow{
+
+    display:flex;
+
+    gap:6px;
+
+}
+
+.statRow span:first-child{
+
+    width:50px;
+
+    font-weight:bold;
+
+}
+
+.statRow button{
+
+    width:30px;
+
+}
+
+#dashboard{
+
+    width:100%;
+    box-sizing:border-box;
+    padding:10px;
+    display:grid;
+    grid-template-columns:
+        repeat(5, 1fr);
+    gap:10px;
+    margin-bottom:15px;
+
+}
+
+.dashCard{
+
+    background:#222;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    text-align:center;
+
+}
+
+.dashLabel{
+
+    font-size:14px;
+
+    color:#ccc;
+
+}
+
+.dashValue{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+.statRow{
+    display:flex;
+    align-items:center;
+    width:360px;
+    margin-bottom:12px;
+}
+
+.statAdd{
+
+    flex:1;
+
+    height:65px;
+
+    background:#00aa00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.statAdd:hover{
+    background:#00cc00;
+}
+
+.statMinus{
+
+    width:45px;
+
+    height:65px;
+
+    background-color:#d40000 !important;
+
+    color:white !important;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.statMinus:hover{
+    background:#ff0000;
+}
+
+.statRow span{
+
+    width:40px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+#statsPanel{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap:12px;
+
+    width:100%;
+
+    margin-top:15px;
+
+}
+
+body{
+    margin:0;
+    padding:0;
+    background:#111;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+#app{
+    width:100%;
+    max-width:100%;
+}
+
+#controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+}
+
+#endGameBtn{
+
+    margin-left:auto;
+
+    background:#f4a6a6;
+
+    color:#222;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#gameHeader {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#222;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    margin-bottom:15px;
+
+}
+
+#playerSection,
+#matchupSection {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.headerLabel {
+
+    color:#999;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+}
+
+#gameTitle {
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+#gameMatchup {
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#ddd;
+
+}
+
+#mainMenu{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+}
+
+.menuLogo{
+
+    font-size:80px;
+
+    margin-bottom:20px;
+
+}
+
+.menuButton{
+
+    width:300px;
+
+    height:80px;
+
+    margin:15px auto;
+
+    display:block;
+
+    background:#00aa00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#gameScreen{
+    display:none;
+}
+
+#playerStatsScreen{
+    display:none;
+}
+
+#historyScreen{
+    display:none;
+}
+
+#newGameScreen{
+    display:none;
+
+    max-width:500px;
+
+    margin:40px auto;
+
+}
+
+.formGroup{
+
+    margin-bottom:20px;
+
+}
+
+.formGroup label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:bold;
+
+}
+
+.formGroup input{
+
+    width:100%;
+
+    padding:12px;
+
+    font-size:18px;
+
+    box-sizing:border-box;
+
+}
+
+#careerStats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    margin-top:20px;
+
+}
+#careerStatsScreen{
+    display:none;
+}
+
+.statSection{
+
+    background:#222;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+}
+
+.statSection h2{
+
+    margin-top:0;
+
+    border-bottom:1px solid #444;
+
+    padding-bottom:8px;
+
+}
+
+#historyTableContainer{
+
+    overflow-x:auto;
+
+    margin-bottom:20px;
+
+}
+
+#historyTable{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:#222;
+
+}
+
+#historyTable th{
+
+    background:#333;
+
+    color:white;
+
+    padding:10px;
+
+    border:1px solid #444;
+
+}
+
+#historyTable td{
+
+    padding:10px;
+
+    border:1px solid #444;
+
+    text-align:center;
+
+}
