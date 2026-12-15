@@ -26,14 +26,10 @@ court.addEventListener(
     "click",
     function(e){
 
-        const rect =
-            court.getBoundingClientRect();
+        const rect = court.getBoundingClientRect();
 
-        const x =
-            e.clientX - rect.left;
-
-        const y =
-            e.clientY - rect.top;
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
 
         console.log(
             "X:", Math.round(x),
@@ -83,10 +79,10 @@ function addShot(
     "absolute";
 
     marker.style.left =
-    (x - 6) + "px";
+    (x * court.clientWidth - 6) + "px";
 
     marker.style.top =
-    (y - 6) + "px";
+    (y * court.clientHeight - 6) + "px";
 
     marker.style.width =
     "12px";
@@ -470,47 +466,29 @@ function startGame(){
 
 }
 
-court.addEventListener("click", function(e){
+function isThreePointer(x, y){
 
-    const rect =
-        court.getBoundingClientRect();
+ let closestPoint = null;
+ let closestDistance = Infinity;
 
-    const x =
-        e.clientX - rect.left;
+ arcPoints.forEach(point => {
 
-    const y =
-        e.clientY - rect.top;
+  const pointX = point.x / 848;
+  const pointY = point.y / 378;
 
-    console.log(
-        "X:", Math.round(x),
-        "Y:", Math.round(y)
-    );
+  const diff = Math.abs(pointX - x);
 
-});
+  if(diff < closestDistance){
+   closestDistance = diff;
+   closestPoint = {
+    x: pointX,
+    y: pointY
+   };
+  }
 
-function isThreePointer(x,y){
+ });
 
-    let closestPoint = null;
-    let closestDistance = Infinity;
-
-    arcPoints.forEach(point => {
-
-        const diff =
-            Math.abs(
-                point.x - x
-            );
-
-        if(diff < closestDistance){
-
-            closestDistance = diff;
-            closestPoint = point;
-
-        }
-
-    });
-
-    return y > closestPoint.y;
-
+ return y > closestPoint.y;
 }
 
 const arcPoints = [
@@ -1009,3 +987,12 @@ function loadGameHistory(){
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
 }
+
+console.log(
+  "click",
+  x,
+  y,
+  "closest",
+  closestPoint.x,
+  closestPoint.y
+);

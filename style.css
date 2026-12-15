@@ -70,12 +70,14 @@ canvas{
 
 }
 
-.statRow{
+.statRow {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
 
-    display:flex;
-
-    gap:6px;
-
+.statRow button {
+    box-sizing: border-box;
 }
 
 .statRow span:first-child{
@@ -136,36 +138,22 @@ canvas{
 }
 
 .statRow{
-    display:flex;
-    align-items:center;
-    width:360px;
-    margin-bottom:12px;
+ display:flex;
+ align-items:center;
+ width:100%;
+ margin-bottom:12px;
 }
 
-.statAdd{
-
-    flex:1;
-
-    height:65px;
-
-    background:#00aa00;
-
-    color:white;
-
-    border:none;
-
-    border-radius:10px;
-
-    font-size:20px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-}
-
-.statAdd:hover{
-    background:#00cc00;
+.statAdd {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 65px;
+    background: #00aa00;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 .statMinus{
@@ -188,10 +176,6 @@ canvas{
 
     cursor:pointer;
 
-}
-
-.statMinus:hover{
-    background:#ff0000;
 }
 
 .statRow span{
@@ -234,11 +218,17 @@ body{
     max-width:100%;
 }
 
-#controls{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    width:100%;
+#controls {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.modeButton {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: clamp(11px, 2vw, 16px);
 }
 
 #endGameBtn{
@@ -489,4 +479,10 @@ body{
 
     text-align:center;
 
+}
+
+.top-controls {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
 }
