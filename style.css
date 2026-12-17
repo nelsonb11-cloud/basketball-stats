@@ -137,45 +137,43 @@ canvas{
 
 }
 
-.statRow{
- display:flex;
- align-items:center;
- width:100%;
- margin-bottom:12px;
+.statRow {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
 }
 
 .statAdd {
     flex: 1 1 auto;
     min-width: 0;
-    height: 65px;
+    height: 100%;
+
     background: #00aa00;
     color: white;
     border: none;
     border-radius: 10px;
-    font-size: 20px;
+
+    font-size: clamp(12px, 2.5vh, 20px);
     font-weight: bold;
+    cursor: pointer;
 }
 
-.statMinus{
+.statMinus {
+    width: 45px;
+    flex-shrink: 0;
+    height: 100%;
 
-    width:45px;
+    background-color: #d40000 !important;
+    color: white !important;
+    border: none;
+    border-radius: 10px;
 
-    height:65px;
-
-    background-color:#d40000 !important;
-
-    color:white !important;
-
-    border:none;
-
-    border-radius:10px;
-
-    font-size:30px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .statRow span{
@@ -190,19 +188,17 @@ canvas{
 
 }
 
-#statsPanel{
+#statsPanel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
 
-    display:grid;
+    gap: 6px;
+    width: 100%;
+    margin-top: 6px;
 
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap:12px;
-
-    width:100%;
-
-    margin-top:15px;
-
+    box-sizing: border-box;
+    min-height: 0;
 }
 
 body{
@@ -485,4 +481,18 @@ body{
     display: flex;
     width: 100%;
     box-sizing: border-box;
+}
+
+#statsPanel .statRow {
+    height: 100%;
+    min-height: 0;
+}
+
+#statsPanel .statAdd,
+#statsPanel .statMinus {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-bottom: 0;
 }

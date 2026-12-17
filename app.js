@@ -100,9 +100,8 @@ function addShot(
     made ? "green" : "red";
 
     if(isThree){
-
-    marker.style.border =
-    "3px solid yellow";
+     marker.style.backgroundColor =
+    made ? "blue" : "red";
 }
     courtContainer
     .appendChild(
@@ -464,6 +463,7 @@ function startGame(){
     ).style.display =
     "block";
 
+     requestAnimationFrame(resizeStatsPanel);
 }
 
 function isThreePointer(x, y){
@@ -996,3 +996,15 @@ console.log(
   closestPoint.x,
   closestPoint.y
 );
+
+function resizeStatsPanel() {
+    const panel = document.getElementById("statsPanel");
+
+    if (!panel || panel.offsetParent === null) return;
+
+    const top = panel.getBoundingClientRect().top;
+
+    const remaining = window.innerHeight - top - 8;
+
+    panel.style.height = Math.max(120, remaining) + "px";
+}
