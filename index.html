@@ -4,7 +4,7 @@
 
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dunlap Eagles Stats</title>
+    <title>SwishStats</title>
     <link rel="stylesheet" href="style.css">    
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#d32f2f">
@@ -16,10 +16,10 @@
 
         <div id="mainMenu">
             <div class="menuLogo">
-                🏀
+                <img src="Detailed Orange Basketball.png" alt="Basketball">
             </div>
 
-            <h1>Basketball Player Tracker</h1>
+            <h1>SwishStats</h1>
 
             <button
                 class="menuButton"
@@ -37,13 +37,6 @@
 
             </button>
 
-            <button
-                class="menuButton"
-                onclick="showGameHistory()">
-
-                GAME HISTORY
-
-            </button>
         </div> <!-- End of mainMenu -->
 
         <div id="newGameScreen">
@@ -182,7 +175,8 @@
                     class="modeButton activeMade"
                     onclick="setMode('made')">
 
-                    ✅ MADE
+                    <span class="modeIcon" aria-hidden="true">✅</span>
+                    <span>MADE</span>
 
                 </button>
 
@@ -191,7 +185,8 @@
                     class="modeButton"
                     onclick="setMode('miss')">
 
-                    ❌ MISSED
+                    <span class="modeIcon" aria-hidden="true">❌</span>
+                    <span>MISSED</span>
 
                 </button>
 
@@ -199,14 +194,16 @@
                     id="missBtn"
                     class="modeButton"
                     onclick="undoLastAction()">
-                    ↩ UNDO
+                    <span class="modeIcon" aria-hidden="true">↩</span>
+                    <span>UNDO</span>
                 </button>
 
                 <button 
                     id="endGameBtn"
                     class="modeButton"
                     onclick="endGame()">
-                    💾 END GAME
+                    <span class="modeIcon" aria-hidden="true">💾</span>
+                    <span>END GAME</span>
                 </button>
             </div> <!-- End of controls -->
 
@@ -259,6 +256,26 @@
 
             <h1>Player Statistics</h1>
 
+            <div id="dataTransferControls">
+                <div class="dataTransferActions">
+                    <button class="menuButton" onclick="exportSavedData()">
+                        EXPORT DATA
+                    </button>
+                    <button
+                        class="menuButton"
+                        onclick="document.getElementById('savedDataFile').click()">
+                        IMPORT DATA
+                    </button>
+                </div>
+                <input
+                    id="savedDataFile"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                    onchange="importSavedData(event)">
+                <p id="savedDataStatus" class="dataTransferStatus" role="status" aria-live="polite"></p>
+            </div>
+
             <div id="playerList">
 
             </div>
@@ -273,11 +290,33 @@
 
         </div> <!-- End of playerStatsScreen -->
 
-        <div id="careerStatsScreen">
+        <div id="playerOptionsScreen">
 
-            <h1 id="careerPlayerName"></h1>
+            <h1 id="selectedPlayerHeading"></h1>
 
-            <div id="careerStatsContent"></div>
+            <button
+                class="menuButton"
+                onclick="showPlayerGameHistory()">
+
+                GAME HISTORY
+
+            </button>
+
+            <button
+                class="menuButton"
+                onclick="showCareerStats()">
+
+                CAREER STATS
+
+            </button>
+
+            <button
+                class="menuButton"
+                onclick="showShotHeatMap()">
+
+                SHOT HEAT MAP
+
+            </button>
 
             <button
                 class="menuButton"
@@ -287,11 +326,30 @@
 
             </button>
 
+        </div> <!-- End of playerOptionsScreen -->
+
+        <div id="careerStatsScreen">
+
+            <header class="careerHeading">
+                <p class="careerEyebrow">CAREER STATS</p>
+                <h1 id="careerPlayerName"></h1>
+            </header>
+
+            <div id="careerStatsContent"></div>
+
+            <button
+                class="menuButton"
+                onclick="showPlayerOptions()">
+
+                BACK
+
+            </button>
+
         </div> <!-- End of careerStatsScreen -->
 
         <div id="historyScreen">
 
-            <h1>Game History</h1>
+            <h1 id="historyTitle">Game History</h1>
 
             <div id="historyTableContainer">
 
@@ -329,13 +387,53 @@
 
             <button
                 class="menuButton"
-                onclick="showMainMenu()">
+                onclick="showPlayerOptions()">
 
                 BACK
 
             </button>
 
         </div> <!-- End of historyScreen -->
+
+        <div id="shotHeatMapScreen">
+
+            <h1 id="heatMapPlayerName"></h1>
+
+            <div class="heatMapControls">
+                <label for="heatMapGameSelect">Show shots from</label>
+                <select id="heatMapGameSelect" onchange="updateShotHeatMap()"></select>
+            </div>
+
+            <div id="heatMapSummary"></div>
+
+            <div class="heatMapLegend">
+                <span><span class="legendSwatch hotter"></span>Above overall %</span>
+                <span><span class="legendSwatch colder"></span>Below overall %</span>
+                <span><span class="legendSwatch neutral"></span>Not enough attempts / even</span>
+            </div>
+
+            <div id="heatMapCourtContainer">
+                <img
+                    id="heatMapCourt"
+                    src="Half_Court_Image.png"
+                    alt="Basketball court showing the player's shot percentages by area">
+                <svg
+                    id="heatMapOverlay"
+                    viewBox="0 0 1672 941"
+                    role="img"
+                    aria-label="Shot percentages by court zone">
+                </svg>
+            </div>
+
+            <button
+                class="menuButton"
+                onclick="showPlayerOptions()">
+
+                BACK
+
+            </button>
+
+        </div> <!-- End of shotHeatMapScreen -->
 
     </div> <!-- End of app -->
 
