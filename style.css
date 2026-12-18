@@ -305,9 +305,9 @@ body{
 
 .menuLogo{
 
-    width:clamp(150px, 33vw, 225px);
-    height:clamp(150px, 33vw, 225px);
-    margin:0 auto 20px;
+    width:clamp(210px, 48vw, 320px);
+    height:clamp(210px, 48vw, 320px);
+    margin:0 auto 24px;
 
 }
 
